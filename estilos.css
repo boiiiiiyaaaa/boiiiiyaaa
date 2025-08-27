@@ -1,0 +1,29 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #fff8f0;
+}
+
+.tabs {
+  margin-bottom: 20px;
+}
+
+.tablink {
+  background-color: #ffa07a;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-right: 5px;
+  font-weight: bold;
+}
+
+.tablink:hover {
+  background-color: #ff7f50;
+}
+
+.tabcontent {
+  border: 1px solid #ddd;
+  padding: 20px;
+  background-color: #fff;
+}
