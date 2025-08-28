@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>BIOYA</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .tabcontent { display: none; margin-top: 20px; }
+    .acciones button { margin-right: 10px; }
+    #formEvento {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-top: 20px;
+      max-width: 400px;
+      background: #f9f9f9;
+    }
+    #formEvento label { display: block; margin-top: 10px; }
+    #formEvento input, #formEvento textarea {
+      width: 100%;
+      padding: 5px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    #listaEventos .evento {
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    #listaEventos .evento button {
+      margin-right: 5px;
+    }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h1>Bienvenido a BIOYA</h1>
+
+  <!-- Menú desplegable y botones -->
+  <div class="tabs">
+    <select id="recetasDropdown" onchange="abrirReceta(this.value)">
+      <option value="">Selecciona una receta</option>
+      <option value="receta1">cerdo en salsa</option>
+      <option value="receta2">torta proteica</option>
+      <option value="receta3">tamal</option>
+    </select>
+
+    <button class="tablink" onclick="abrirPanel('preparacionesTiempos')">preparaciones y tiempos</button>
+    <button class="tablink" onclick="abrirPanel('platosPrueba')">platos de prueba</button>
+    <button class="tablink" onclick="abrirPanel('proximosEventos')">próximos eventos</button>
+  </div>
+
+  <!-- Receta 1 -->
+  <div id="receta1" class="tabcontent">
+    <h2>Receta 1: cerdo en salsa de vino</h2>
+    <p><strong>Ingredientes:</strong></p>
+    <ul>
+      <li>1 arroz con almendras</li>
+      <li>1 puré de papa sin cáscara</li>
+      <li>rollo de pollo en salsa velouté</li>
+      <li>cerdo en salsa de vino y romero</li>
+      <li>piña</li>
+      <li>fresa</li>
+      <li>lechuga</li>
+      <li>pepino media luna</li>
+    </ul>
+    <p><strong>Preparación:</strong></p>
+    <ol>
+      <li>Lava y corta la lechuga, el tomate y el pepino.</li>
+      <li>Mezcla todo en un recipiente.</li>
+      <li>Paso 3</li>
+      <li>Paso 4</li>
+      <li>Servir en samovar con la salsa.</li>
+    </ol>
+    <div class="acciones">
+      <button onclick="window.print()">🖨️ Imprimir receta</button>
+      <button onclick="descargarReceta('receta1')">📥 Descargar receta</button>
+    </div>
+  </div>
+
+  <!-- Receta 2 -->
+  <div id="receta2" class="tabcontent">
+    <h2>Receta 2: torta proteica</h2>
+    <p><strong>Ingredientes:</strong></p>
+    <ul>
+      <li>avena</li>
+      <li>proteína</li>
+      <li>coco rallado</li>
+      <li>polvo para hornear</li>
+      <li>bicarbonato</li>
+      <li>sal</li>
+      <li>canela en polvo</li>
+      <li>huevos</li>
+      <li>mantequilla</li>
+      <li>azúcar</li>
+      <li>esencia de vainilla</li>
+      <li>vinagre</li>
+      <li>acompañamientos o sabores</li>
+    </ul>
+    <p><strong>Preparación:</strong></p>
+    <ol>
+      <li>Precalienta el horno a 180°C.</li>
+      <li>Mezcla los ingredientes secos (avena, proteína, coco, etc.).</li>
+      <li>Agrega los ingredientes líquidos (huevos, mantequilla, vainilla...)</li>
+      <li>Mezcla bien hasta tener una masa homogénea.</li>
+      <li>Coloca en un molde y hornea por 30 minutos.</li>
+      <li>Deja enfriar antes de servir.</li>
+    </ol>
+    <div class="acciones">
+      <button onclick="window.print()">🖨️ Imprimir receta</button>
+      <button onclick="descargarReceta('receta2')">📥 Descargar receta</button>
+    </div>
+  </div>
+
+  <!-- Receta 3 -->
+  <div id="receta3" class="tabcontent">
+    <h2>Receta 3: Tamal tolimense</h2>
+    <p><strong>Ingredientes:</strong></p>
+    <ul>
+        <li>500 g de masa de maíz</li>
+    <li>200 g de arroz previamente remojado (30 min)</li>
+    <li>300 g de carne de cerdo (en trozos)</li>
+    <li>2 muslos de pollo</li>
+    <li>2 papas grandes (en rodajas)</li>
+    <li>1 zanahoria (en rodajas)</li>
+    <li>100 g de garbanzos cocidos</li>
+    <li>2 huevos duros (partidos en mitades)</li>
+    <li>1 cucharada de ajo molido</li>
+    <li>cebolla larga picada</li>
+    <li> x cantidda de comino</li>
+    <li>x cantidad de color)</li>
+    <li>Sal y pimienta al gusto</li>
+    <li>Hojas de plátano grandes</li>
+    <li>Hilo de cocina para amarrar</li>
+    </ul>
+    <p><strong>Preparación:</strong></p>
+    <ol>
+      <li>Mezcla la masa con arroz, ajo, cebolla, color, comino, sal y agua.</li>
+      <li>Condimenta las carnes.</li>
+      <li>En una hoja, pon masa, carnes, verduras y huevo.</li>
+      <li>Cierra la hoja y amarra.</li>
+      <li>Cocina al vapor por 2.5 a 3 horas.</li>
+      <li>Deja reposar y sirve caliente.</li>
+    </ol>
+    <div class="acciones">
+      <button onclick="window.print()">🖨️ Imprimir receta</button>
+      <button onclick="descargarReceta('receta3')">📥 Descargar receta</button>
+    </div>
+  </div>
+
+  <!-- Platos de prueba -->
+  <div id="platosPrueba" class="tabcontent">
+    <h2>Platos de prueba</h2>
+    <p>Fechas y platos a presentar:</p>
+
+    <button class="boton-agregar">➕ Agregar nuevo plato</button>
+
+    <div class="plato">
+      <p><strong>01 de septiembre:</strong> Lomo en salsa de champiñones y ensalada de mango</p>
+      <button class="boton-editar">✏️ Editar</button>
+      <button class="boton-eliminar">🗑️ Eliminar</button>
+    </div>
+    <div class="plato">
+      <p><strong>03 de septiembre:</strong> cerdo en salsa con rollo de pollo arroz con ajonjoli y ensala de piña x</p>
+      <button class="boton-editar">✏️ Editar</button>
+      <button class="boton-eliminar">🗑️ Eliminar</button>
+    </div>
+    <div class="plato">
+      <p><strong>05 de septiembre:</strong> pollo en salsa x</p>
+      <button class="boton-editar">✏️ Editar</button>
+      <button class="boton-eliminar">🗑️ Eliminar</button>
+    </div>
+    <div class="plato">
+      <p><strong>10 de septiembre:</strong> rollos de pollo</p>
+      <button class="boton-editar">✏️ Editar</button>
+      <button class="boton-eliminar">🗑️ Eliminar</button>
+    </div>
+  </div>
+
+  <!-- Próximos eventos -->
+  <div id="proximosEventos" class="tabcontent">
+    <h2>Próximos eventos</h2>
+    
+
+<div id="listaEventos">
+  <div class="evento">
+    <h3>Evento para pepito</h3>
+    <p class="fecha-inicio"><strong>Fecha inicio:</strong> 10/09/2025</p>
+    <p class="fecha-fin"><strong>Fecha y hora de entrega:</strong> 15/09/2025 18:00</p>
+    <p class="descripcion">100 sandwichs de pollo 200 canapes.</p>
+    <button class="boton-editar">✏️ Editar</button>
+    <button class="boton-eliminar">🗑️ Eliminar</button>
+  </div>
+
+  <!-- Nuevo evento aquí 👇 -->
+  <div class="evento">
+    <h3>Evento para familia X</h3>
+    <p class="fecha-inicio"><strong>Fecha inicio:</strong> 05/10/2025</p>
+    <p class="fecha-fin"><strong>Fecha y hora de entrega:</strong> 10/10/2025 12:30</p>
+    <p class="descripcion">100 rollos de pollo, 100 porciones de cerdo con arroz con perejil y ensalada de piña y mango.</p>
+    <button class="boton-editar">✏️ Editar</button>
+    <button class="boton-eliminar">🗑️ Eliminar</button>
+    </div>
+    
+    
+    <button id="btnAgregarEvento">➕ Agregar nuevo evento</button>
+  
+</div>
+
+    <div id="formEvento" style="display:none;">
+      <h3 id="tituloForm">Agregar Evento</h3>
+
+      <label for="inputNombre">Nombre del evento:</label>
+      <input type="text" id="inputNombre" placeholder="Nombre del evento" />
+
+      <label for="inputFechaInicio">Fecha inicio:</label>
+      <input type="date" id="inputFechaInicio" />
+
+      <label for="inputFechaFin">Fecha y hora de finalización:</label>
+      <input type="datetime-local" id="inputFechaFin" />
+
+      <label for="inputDescripcion">Descripción del plato:</label>
+      <textarea id="inputDescripcion" placeholder="Descripción del plato"></textarea>
+
+      <button id="btnGuardar">Guardar</button>
+      <button id="btnCancelar">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Script base para comportamiento -->
+  <script>
+    function abrirPanel(panelId) {
+      document.querySelectorAll('.tabcontent').forEach(tab => tab.style.display = 'none');
+      const panel = document.getElementById(panelId);
+      if (panel) panel.style.display = 'block';
+    }
+
+    function abrirReceta(id) {
+      document.querySelectorAll('.tabcontent').forEach(tab => tab.style.display = 'none');
+      const receta = document.getElementById(id);
+      if (receta) receta.style.display = 'block';
+    }
+
+    function descargarReceta(id) {
+      alert('Descargando receta: ' + id);
+      // Aquí puedes generar un archivo .txt o PDF si quieres
+    }
+
+    // Abrir automáticamente un panel si quieres
+    // abrirPanel('receta1');
+  </script>
+</body>
+</html>
